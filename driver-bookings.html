@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ride Bookings & Navigation | Tricycle Connect</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- Leaflet Real Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com" />
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="app-body">
+
+    <!-- SIDE NAVIGATION DRAWER -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="app-sidebar" id="appSidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <img src="IMAGE/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span>Tricycle <strong>Connect</strong></span>
+            </div>
+            <button type="button" class="close-sidebar-btn" id="closeSidebarBtn">✕</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">R</div>
+            <div>
+                <strong>Robert Mendoza</strong>
+                <small>Driver • Tricycle #108</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="driver-dashboard.html" class="sidebar-link"><span>🏠</span> Driver Home</a>
+            <a href="driver-bookings.html" class="sidebar-link active"><span>🧳</span> Ride Bookings & Map</a>
+            <a href="driver-profile.html" class="sidebar-link"><span>👤</span> Driver Profile</a>
+            <a href="passenger-bookings.html" target="_blank" class="sidebar-link"><span>🙋</span> Open Passenger Tracking (Test)</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="button button-outline btn-full">Log Out</a>
+        </div>
+    </aside>
+
+    <div class="app-shell">
+        <!-- LIVE PALUAN GPS MAP CONTAINER -->
+        <section class="live-map-wrapper">
+            <div id="liveTrackingMap" class="real-leaflet-map"></div>
+
+            <div class="map-top-bar">
+                <button type="button" class="circle-icon-btn" id="openSidebarBtn" aria-label="Open Side Menu">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <span class="map-location-badge" id="liveEtaBadge">🙋 Passenger: 320m away</span>
+                <button type="button" class="circle-icon-btn" id="useMyGpsBtn" title="Share My Real GPS Location">
+                    🎯
+                </button>
+            </div>
+        </section>
+
+        <!-- DRIVER BOOKINGS & PASSENGER LOCATOR SHEET -->
+        <section class="bottom-sheet">
+            <h2 class="sheet-title">Ride Bookings</h2>
+
+            <!-- Segmented Tabs -->
+            <div class="segmented-tabs">
+                <button type="button" class="seg-btn active" data-seg="ongoing">Ongoing</button>
+                <button type="button" class="seg-btn" data-seg="history">History</button>
+            </div>
+
+            <!-- Ongoing Active Trip -->
+            <div id="driverOngoingSection">
+                <div class="booking-card active-trip-card">
+                    <div class="booking-card-top">
+                        <span class="badge-green" id="dBookingStatusTag">Active Trip</span>
+                        <span class="rating-tag">4.8 ★</span>
+                    </div>
+                    <strong class="booking-driver-name" id="dBookingPassenger">Passenger: Jessa Dela Cruz</strong>
+                    <p class="route-summary" id="dBookingRoute">● Barangay Marikit → Paluan Public Market</p>
+                    <div class="booking-fare-line">
+                        <strong id="dBookingFare">₱50.00</strong> <span>• Cash Payment</span>
+                    </div>
+
+                    <div class="request-actions" style="margin-bottom: 10px;">
+                        <button type="button" class="button button-soft-green" id="focusPassengerMapBtn">📍 Locate Passenger</button>
+                        <button type="button" class="button button-dark-olive" id="simulateMoveBtn">▶ Drive to Pickup</button>
+                    </div>
+                    <button type="button" class="button btn-text-only btn-full" id="contactPassengerBtn">
+                        📞 Contact Passenger
+                    </button>
+                    <div class="status-banner" id="driverBookingStatus"></div>
+                </div>
+            </div>
+
+            <!-- Recent Trips History -->
+            <h3 class="sub-section-title">Recent Trips</h3>
+
+            <div class="booking-card">
+                <div class="booking-card-top">
+                    <span class="badge-green">Completed</span>
+                    <small class="time-label">Today, 8:45 AM</small>
+                </div>
+                <strong class="booking-driver-name">Maria Santos</strong>
+                <p class="route-summary">San Jose St. to Public Market (2.4 km)</p>
+                <strong class="booking-price">₱65.00</strong>
+            </div>
+
+            <div class="booking-card">
+                <div class="booking-card-top">
+                    <span class="badge-green">Completed</span>
+                    <small class="time-label">Yesterday, 5:20 PM</small>
+                </div>
+                <strong class="booking-driver-name">Liza Cruz</strong>
+                <p class="route-summary">Barangay Marikit to Paluan Pier</p>
+                <strong class="booking-price">₱65.00</strong>
+            </div>
+        </section>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav">
+            <a href="driver-dashboard.html" class="bottom-nav-item">
+                <span class="nav-icon">🏠</span><span>Home</span>
+            </a>
+            <a href="driver-bookings.html" class="bottom-nav-item active">
+                <span class="nav-icon">🧳</span><span>Bookings</span>
+            </a>
+            <a href="driver-profile.html" class="bottom-nav-item">
+                <span class="nav-icon">👤</span><span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Leaflet Real Map JS -->
+    <script src="https://unpkg.com"></script>
+    <script src="JS/script.js?v=11"></script>
+</body>
+</html>

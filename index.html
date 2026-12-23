@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tricycle Connect | Home</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <a class="brand" href="index.html">
+            <img src="IMAGE/logo.png" alt="Tricycle Connect Logo" onerror="this.style.display='none'">
+            <span>Tricycle <strong>Connect</strong></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a class="active" href="index.html">Home</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a class="button button-outline" href="login.html">Log in</a>
+            <a class="button button-green" href="register.html">Sign Up</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="welcome-tag">Welcome to Tricycle Connect</span>
+                <h1>Your Ride,<br><span>Just a Click Away!</span></h1>
+                <p>
+                    Find available tricycle drivers in your community and request a safe, fast, and convenient ride anytime.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="button button-green button-large" href="register.html">Get Started</a>
+                    <a class="button button-outline button-large" href="login.html">Log In</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>Fast Pickup</strong>
+                        <span>Local TODA & community drivers</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <strong>2 User Roles</strong>
+                        <span>Seamless Passenger & Driver modes</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="green-orbit orbit-one"></div>
+                <div class="green-orbit orbit-two"></div>
+
+                <div class="logo-stage">
+                    <img src="IMAGE/logo.png" alt="Tricycle Connect Illustration" onerror="this.alt='Tricycle Connect'">
+                </div>
+
+                <div class="floating-card">
+                    <span class="online-dot"></span>
+                    <div>
+                        <strong>Community Rides Active</strong>
+                        <small>Barangay Marikit, Paluan</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS SECTION -->
+        <section class="how-section" id="how-it-works">
+            <div class="section-heading">
+                <span class="section-kicker">SIMPLE STEPS. EASY RIDES.</span>
+                <h2>How It Works</h2>
+                <p>Request a tricycle ride in three simple steps.</p>
+            </div>
+
+            <div class="steps">
+                <article class="step">
+                    <div class="step-icon">01</div>
+                    <h3>Choose Role & Register</h3>
+                    <p>Sign up as a Passenger or a verified Tricycle Driver in your barangay.</p>
+                </article>
+
+                <div class="step-arrow">›</div>
+
+                <article class="step">
+                    <div class="step-icon">02</div>
+                    <h3>Find a Driver</h3>
+                    <p>Check available tricycle drivers nearby in real time.</p>
+                </article>
+
+                <div class="step-arrow">›</div>
+
+                <article class="step">
+                    <div class="step-icon">03</div>
+                    <h3>Request a Ride</h3>
+                    <p>Send your exact pickup and drop-off location with one tap.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+            <div class="about-text">
+                <span class="section-kicker">ABOUT OUR PROJECT</span>
+                <h2>Connecting Communities Through Smarter Local Transport</h2>
+                <p>
+                    Tricycle Connect is a web-based transportation request system designed to help residents of
+                    Barangay Marikit, Paluan, Occidental Mindoro connect with local tricycle drivers safely,
+                    reliably, and conveniently.
+                </p>
+                <a class="text-link" href="login.html">Access the Passenger & Driver Portal →</a>
+            </div>
+
+            <div class="about-art">
+                <div class="location-pin">●</div>
+                <div class="hill hill-back"></div>
+                <div class="hill hill-front"></div>
+                <div class="road"></div>
+                <div class="village">⌂ &nbsp; ⌂ &nbsp; ⌂ &nbsp; ⌂</div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-brand">
+            <img src="IMAGE/logo.png" alt="Tricycle Connect" onerror="this.style.display='none'">
+            <strong>Tricycle Connect</strong>
+        </div>
+        <p>Your Community, Our Priority.</p>
+        <span class="footer-location">Barangay Marikit, Paluan, Occidental Mindoro</span>
+    </footer>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>

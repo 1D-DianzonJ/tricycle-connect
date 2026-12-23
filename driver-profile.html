@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Profile | Tricycle Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="app-body">
+
+    <!-- SIDE NAVIGATION DRAWER -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="app-sidebar" id="appSidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <img src="IMAGE/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span>Tricycle <strong>Connect</strong></span>
+            </div>
+            <button type="button" class="close-sidebar-btn" id="closeSidebarBtn">✕</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar" id="sidebarDriverLetter">R</div>
+            <div>
+                <strong id="sidebarDriverName">Robert Mendoza</strong>
+                <small id="sidebarDriverToda">Driver • Tricycle #108</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="driver-dashboard.html" class="sidebar-link"><span>🏠</span> Driver Home</a>
+            <a href="driver-bookings.html" class="sidebar-link"><span>🧳</span> Ride Bookings</a>
+            <a href="driver-profile.html" class="sidebar-link active"><span>👤</span> Driver Profile</a>
+            <a href="passenger-dashboard.html" class="sidebar-link"><span>🙋</span> Switch to Passenger View</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="button button-outline btn-full">Log Out</a>
+        </div>
+    </aside>
+
+    <div class="app-shell">
+        <!-- TOP MAP HEADER -->
+        <section class="map-canvas compact-map">
+            <div class="map-grid-pattern"></div>
+            <div class="map-road road-h1"></div>
+            <div class="map-road road-v1"></div>
+
+            <div class="map-top-bar">
+                <button type="button" class="circle-icon-btn" id="openSidebarBtn" aria-label="Open Side Menu">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <span class="map-location-badge">Driver Profile</span>
+                <button type="button" class="circle-icon-btn" id="notifBellBtn" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                    </svg>
+                    <span class="notif-dot"></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- DRIVER PROFILE CONTENT -->
+        <section class="bottom-sheet">
+            <div class="profile-header-row">
+                <div class="profile-avatar-wrapper" id="avatarUploadTrigger" title="Click to change photo">
+                    <img id="profileAvatarImg" src="" alt="Driver Photo" style="display: none;">
+                    <span id="profileDefaultIcon">👮‍♂️</span>
+                    <span class="camera-badge">📷</span>
+                    <input type="file" id="profilePhotoInput" accept="image/*" hidden>
+                </div>
+
+                <div class="profile-info">
+                    <h2 id="displayDriverName">Robert Mendoza</h2>
+                    <p id="displayDriverSub">Driver • Tricycle #108</p>
+                    <span class="verified-pill">✔ Verified Driver</span>
+                </div>
+
+                <button type="button" class="edit-pencil-btn" id="openEditDriverModalBtn" title="Edit Driver Info">✏️</button>
+            </div>
+
+            <div class="status-banner" id="photoUploadStatus"></div>
+
+            <!-- Stats Row -->
+            <div class="profile-stats-grid">
+                <div class="p-stat-box">
+                    <span class="p-stat-icon">★</span>
+                    <strong>4.9</strong>
+                    <small>Rating</small>
+                </div>
+                <div class="p-stat-box">
+                    <span class="p-stat-icon">🧳</span>
+                    <strong>324</strong>
+                    <small>Trips Completed</small>
+                </div>
+                <div class="p-stat-box">
+                    <span class="p-stat-icon">📅</span>
+                    <strong>Jan 2024</strong>
+                    <small>Joined</small>
+                </div>
+            </div>
+
+            <!-- Interactive Driver Menu List -->
+            <div class="profile-menu-list">
+                <button type="button" class="profile-menu-item btn-menu-reset" data-modal="modal-edit-driver">
+                    <div class="menu-item-left"><span>👤</span> Driver Profile & License</div>
+                    <span class="chevron">›</span>
+                </button>
+                <button type="button" class="profile-menu-item btn-menu-reset" data-modal="modal-vehicle">
+                    <div class="menu-item-left"><span>🛺</span> Vehicle Details</div>
+                    <span class="chevron">›</span>
+                </button>
+                <button type="button" class="profile-menu-item btn-menu-reset" data-modal="modal-wallet">
+                    <div class="menu-item-left"><span>💳</span> Earnings & Wallet</div>
+                    <span class="chevron">›</span>
+                </button>
+                <button type="button" class="profile-menu-item btn-menu-reset" data-modal="modal-reviews">
+                    <div class="menu-item-left"><span>★</span> Reviews & Feedback</div>
+                    <span class="chevron">›</span>
+                </button>
+                <button type="button" class="profile-menu-item btn-menu-reset" data-modal="modal-settings">
+                    <div class="menu-item-left"><span>⚙️</span> Settings</div>
+                    <span class="chevron">›</span>
+                </button>
+                <button type="button" class="profile-menu-item btn-menu-reset" data-modal="modal-support">
+                    <div class="menu-item-left"><span>❓</span> Help & Support</div>
+                    <span class="chevron">›</span>
+                </button>
+                <a href="login.html" class="profile-menu-item logout-item">
+                    <div class="menu-item-left"><span>🚪</span> Log Out</div>
+                    <span class="chevron">›</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav">
+            <a href="driver-dashboard.html" class="bottom-nav-item">
+                <span class="nav-icon">🏠</span><span>Home</span>
+            </a>
+            <a href="driver-bookings.html" class="bottom-nav-item">
+                <span class="nav-icon">🧳</span><span>Bookings</span>
+            </a>
+            <a href="driver-profile.html" class="bottom-nav-item active">
+                <span class="nav-icon">👤</span><span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- MODAL 1: EDIT DRIVER PROFILE & LICENSE -->
+    <div class="app-modal-backdrop" id="modal-edit-driver">
+        <div class="app-modal-card">
+            <div class="modal-top">
+                <h3>Edit Driver Profile & License</h3>
+                <button type="button" class="close-modal-btn">✕</button>
+            </div>
+            <form id="editDriverForm">
+                <label class="modal-label">Driver Full Name</label>
+                <div class="input-group"><input type="text" id="inputDName" value="Robert Mendoza" required></div>
+
+                <label class="modal-label">TODA Body Number</label>
+                <div class="input-group"><input type="text" id="inputDToda" value="Tricycle #108" required></div>
+
+                <label class="modal-label">Driver's License No.</label>
+                <div class="input-group"><input type="text" id="inputDLicense" value="D12-19-048291" required></div>
+
+                <button type="button" class="button button-soft-green btn-full" id="modalChangePhotoBtn" style="margin-bottom: 10px;">
+                    📷 Change Profile Picture
+                </button>
+                <button type="submit" class="button button-dark-olive btn-full">Save Driver Info</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: VEHICLE DETAILS -->
+    <div class="app-modal-backdrop" id="modal-vehicle">
+        <div class="app-modal-card">
+            <div class="modal-top">
+                <h3>Vehicle Details</h3>
+                <button type="button" class="close-modal-btn">✕</button>
+            </div>
+            <div class="booking-card">
+                <strong id="vehBodyDisplay">Tricycle #108 • Marikit TODA</strong>
+                <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">
+                    Unit: Honda TMX 125 Alpha (Green Sidecar)<br>
+                    Plate No.: 482-VXY • Max Capacity: 3 Passengers
+                </p>
+            </div>
+        </div>
+    </div>
+
+       <!-- MODAL 3: EARNINGS & WALLET -->
+    <div class="app-modal-backdrop" id="modal-wallet">
+        <div class="app-modal-card">
+            <div class="modal-top">
+                <h3>Earnings & Wallet</h3>
+                <button type="button" class="close-modal-btn">✕</button>
+            </div>
+            <div class="earnings-card">
+                <div>
+                    <small class="muted-label">Today's Cash Earnings</small>
+                    <div class="earnings-amount">₱850.00</div>
+                </div>
+                <div class="earnings-meta">
+                    <span class="trips-pill">8 Trips</span>
+                </div>
+            </div>
+            <small style="color: var(--muted);">Weekly Total: ₱4,920.00 • Zero Commission Fee</small>
+        </div>
+    </div>
+
+    <!-- MODAL 4: REVIEWS & FEEDBACK -->
+    <div class="app-modal-backdrop" id="modal-reviews">
+        <div class="app-modal-card">
+            <div class="modal-top">
+                <h3>Passenger Reviews (4.9 ★)</h3>
+                <button type="button" class="close-modal-btn">✕</button>
+            </div>
+            <div class="booking-card">
+                <strong>Jessa Dela Cruz • 5.0 ★</strong>
+                <small style="display: block; color: var(--muted);">"Mabilis dumating at maingat magmaneho si Kuya Robert."</small>
+            </div>
+            <div class="booking-card">
+                <strong>Maria Santos • 4.8 ★</strong>
+                <small style="display: block; color: var(--muted);">"Malinis ang tricycle at sakto sa pamasahe."</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: DRIVER SETTINGS -->
+    <div class="app-modal-backdrop" id="modal-settings">
+        <div class="app-modal-card">
+            <div class="modal-top">
+                <h3>Driver Settings</h3>
+                <button type="button" class="close-modal-btn">✕</button>
+            </div>
+            <div class="booking-card" style="display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                    <strong>Incoming Ride Sound</strong>
+                    <small style="display: block; color: var(--muted);">Ring loudly on new requests</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="booking-card" style="display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                    <strong>Live GPS Broadcast</strong>
+                    <small style="display: block; color: var(--muted);">Show location to nearby passengers</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 6: DRIVER HELP & SUPPORT -->
+    <div class="app-modal-backdrop" id="modal-support">
+        <div class="app-modal-card">
+            <div class="modal-top">
+                <h3>Driver Help & Support</h3>
+                <button type="button" class="close-modal-btn">✕</button>
+            </div>
+            <div class="booking-card">
+                <strong>Paluan TODA Federation Office</strong>
+                <small style="display: block; color: var(--muted);">Barangay Marikit Terminal • Hotline: 0918-888-2410</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 7: NOTIFICATIONS -->
+    <div class="app-modal-backdrop" id="modal-notifications">
+        <div class="app-modal-card">
+            <div class="modal-top">
+                <h3>Notifications</h3>
+                <button type="button" class="close-modal-btn">✕</button>
+            </div>
+            <div class="booking-card">
+                <strong>Peak Hours in Barangay Marikit!</strong>
+                <small style="display: block; color: var(--muted);">High passenger demand near Paluan Public Market right now.</small>
+            </div>
+        </div>
+    </div>
+
+    <script src="JS/script.js?v=11"></script>
+</body>
+</html>

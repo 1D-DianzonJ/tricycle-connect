@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings & Live Tracking | Tricycle Connect</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com" />
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="app-body">
+
+    <!-- SIDE NAVIGATION DRAWER -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="app-sidebar" id="appSidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <img src="IMAGE/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span>Tricycle <strong>Connect</strong></span>
+            </div>
+            <button type="button" class="close-sidebar-btn" id="closeSidebarBtn">✕</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">J</div>
+            <div>
+                <strong>Jessa Dela Cruz</strong>
+                <small>Passenger Account</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="passenger-dashboard.html" class="sidebar-link"><span>🏠</span> Home & Book Ride</a>
+            <a href="passenger-bookings.html" class="sidebar-link active"><span>🧳</span> My Bookings & Live Map</a>
+            <a href="passenger-profile.html" class="sidebar-link"><span>👤</span> Account Profile</a>
+            <a href="driver-bookings.html" target="_blank" class="sidebar-link"><span>🛺</span> Open Driver Tracking (Test)</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="button button-outline btn-full">Log Out</a>
+        </div>
+    </aside>
+
+    <div class="app-shell">
+        <!-- LIVE PALUAN GPS MAP CONTAINER -->
+        <section class="live-map-wrapper">
+            <div id="liveTrackingMap" class="real-leaflet-map"></div>
+
+            <div class="map-top-bar">
+                <button type="button" class="circle-icon-btn" id="openSidebarBtn" aria-label="Open Side Menu">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <span class="map-location-badge" id="liveEtaBadge">🛺 Driver: 2 mins away (320m)</span>
+                <button type="button" class="circle-icon-btn" id="useMyGpsBtn" title="Use My Real GPS Location">
+                    🎯
+                </button>
+            </div>
+        </section>
+
+        <!-- BOOKINGS & LIVE MONITOR SHEET -->
+        <section class="bottom-sheet">
+            <h2 class="sheet-title">My Bookings</h2>
+
+            <div class="filter-pills">
+                <button type="button" class="filter-pill active" data-filter="all">Active</button>
+                <button type="button" class="filter-pill" data-filter="completed">Completed</button>
+                <button type="button" class="filter-pill" data-filter="cancelled">Cancelled</button>
+            </div>
+
+            <!-- Live Tracked Active Booking Card -->
+            <div class="booking-card active-trip-card" data-status="active">
+                <div class="booking-card-top">
+                    <div class="status-with-icon">
+                        <span class="badge-green" id="pBookingStatusTag">On the Way</span>
+                        <span>🛺</span>
+                    </div>
+                    <span class="rating-tag">4.9 ★</span>
+                </div>
+                <strong class="booking-driver-name" id="pBookingDriver">Driver: Robert Mendoza (TODA #108)</strong>
+
+                <div class="mini-route">
+                    <div><span class="route-dot origin"></span> <span id="pBookingPickup">Barangay Marikit (My Location)</span></div>
+                    <div><span class="route-pin dest">📍</span> <span id="pBookingDropoff">Paluan Public Market</span></div>
+                </div>
+
+                <div class="booking-fare-line">
+                    <strong id="pBookingFare">₱50.00</strong> <span>• Cash</span>
+                </div>
+
+                <div class="request-actions" style="margin-bottom: 8px;">
+                    <button type="button" class="button button-soft-green" id="focusDriverMapBtn">📍 Locate Driver</button>
+                    <button type="button" class="button button-dark-olive" id="simulateMoveBtn">▶ Simulate Approach</button>
+                </div>
+                <div class="request-actions">
+                    <button type="button" class="button button-decline" id="cancelActiveBookingBtn">✕ Cancel Ride</button>
+                    <button type="button" class="button button-green" id="completeActiveBookingBtn">✔ Mark Completed</button>
+                </div>
+                <div class="status-banner" id="passengerBookingStatus" style="margin-top: 10px;"></div>
+            </div>
+
+            <!-- Completed Trip 1 -->
+            <div class="booking-card" data-status="completed">
+                <div class="booking-card-top">
+                    <div class="status-with-icon">
+                        <span class="badge-green">Completed</span>
+                        <span>🛺</span>
+                    </div>
+                    <small class="time-label">Today, 10:15 AM</small>
+                </div>
+                <strong class="booking-driver-name">Mark Santos • Tricycle #042</strong>
+                <p class="route-summary">Brgy. Marikit → Paluan Municipal Hall</p>
+                <strong class="booking-price">₱40.00</strong>
+            </div>
+
+            <!-- Cancelled Trip -->
+            <div class="booking-card hidden-card" data-status="cancelled">
+                <div class="booking-card-top">
+                    <span class="badge-red">Cancelled</span>
+                    <small class="time-label">Dec 11, 1:10 PM</small>
+                </div>
+                <strong class="booking-driver-name">Ride Cancelled by Passenger</strong>
+                <p class="route-summary">Sitio Centro → Public Market</p>
+                <strong class="booking-price">₱50.00</strong>
+            </div>
+        </section>
+
+        <nav class="bottom-nav">
+            <a href="passenger-dashboard.html" class="bottom-nav-item">
+                <span class="nav-icon">🏠</span><span>Home</span>
+            </a>
+            <a href="passenger-bookings.html" class="bottom-nav-item active">
+                <span class="nav-icon">🧳</span><span>Bookings</span>
+            </a>
+            <a href="passenger-profile.html" class="bottom-nav-item">
+                <span class="nav-icon">👤</span><span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="https://unpkg.com"></script>
+    <script src="JS/script.js?v=11"></script>
+</body>
+</html>

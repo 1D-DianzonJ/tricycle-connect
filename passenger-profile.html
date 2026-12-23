@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Profile | Tricycle Connect</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="app-body">
+
+    <!-- SIDE NAVIGATION DRAWER -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="app-sidebar" id="appSidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <img src="IMAGE/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span>Tricycle <strong>Connect</strong></span>
+            </div>
+            <button type="button" class="close-sidebar-btn" id="closeSidebarBtn">✕</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar" id="sidebarAvatarLetter">J</div>
+            <div>
+                <strong id="sidebarUserName">Jessa Dela Cruz</strong>
+                <small>Passenger Account</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="passenger-dashboard.html" class="sidebar-link"><span>🏠</span> Home & Book Ride</a>
+            <a href="passenger-bookings.html" class="sidebar-link"><span>🧳</span> My Bookings</a>
+            <a href="passenger-profile.html" class="sidebar-link active"><span>👤</span> Account Profile</a>
+            <a href="driver-dashboard.html" class="sidebar-link"><span>🛺</span> Switch to Driver View</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="button button-outline btn-full">Log Out</a>
+        </div>
+    </aside>
+
+    <div class="app-shell">
+        <!-- TOP MAP HEADER -->
+        <section class="map-canvas compact-map">
+            <div class="map-grid-pattern"></div>
+            <div class="map-road road-h1"></div>
+            <div class="map-road road-v1"></div>
+
+            <div class="map-top-bar">
+                <button type="button" class="circle-icon-btn" id="openSidebarBtn" aria-label="Open Side Menu">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <span class="map-location-badge">Passenger Profile</span>
+                <button type="button" class="circle-icon-btn" id="notifBellBtn" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                    </svg>
+                    <span class="notif-dot"></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- PROFILE CONTENT -->
+        <section class="bottom-sheet">
+            <!-- Profile Header with Editable Avatar & Edit Info Trigger -->
+            <div class="profile-header-row">
+                <div class="profile-avatar-wrapper" id="avatarUploadTrigger" title="Click to change photo">
+                    <img id="profileAvatarImg" src="" alt="Profile Photo" style="display: none;">
+                    <span id="profileDefaultIcon">👤</span>
+                    <span class="camera-badge">📷</span>
+                    <input type="file" id="profilePhotoInput" accept="image/*" hidden>
+                </div>
+
+                <div class="profile-info">
+                    <h2 id="displayProfileName">Jessa Dela Cruz</h2>
+                    <p id="displayProfileSub">Customer • 0917-555-0192</p>
+                    <small id="displayProfileAddr" style="color: var(--muted); font-size: 12px;">Barangay Marikit, Paluan</small>
+                </div>
+
+                <button type="button" class="edit-pencil-btn" id="openEditProfileModalBtn" title="Edit Profile Info">✏️</button>
+            </div>
+
+            <div class="status-banner" id="photoUploadStatus"></div>
+
+            <!-- Stats Row -->
+            <div class="profile-stats-grid">
+                <div class="p-stat-box">
+                    <span class="p-stat-icon">★</span>
+                    <strong>4.8</strong>
+                    <small>Rating</small>
+                </div>
+                <div class="p-stat-box">
+                    <span class="p-stat-icon">🧳</span>
+                    <strong>12</strong>
+                    <small>Bookings</small>
+                </div>
+                <div class="p-stat-box">
+                    <span class="p-stat-icon">📅</span>
+                    <strong>May 2025</strong>
+                    <small>Joined</small>
+                </div>
+            </div>
+
+            <!-- Interactive Menu Options List -->
+            <div class="profile-menu-list">
+                <button type="button" class="profile-menu-item btn-menu-reset" data-modal="modal-edit-profile">
+                    <div class="menu-item-left"><span>👤</span> Edit My Profile</div>
+                    <span class="chevron">›</span>
+                </button>
+                <button type="button" class="profile-menu-item btn-menu-reset" data-modal="modal-payment">
+                    <div class="menu-item-left"><span>💳</span> Payment Methods</div>
+                    <span class="chevron">›</span>
+                </button>
+                <a href="passenger-bookings.html" class="profile-menu-item">
+                    <div class="menu-item-left"><span>🕒</span> Ride History</div>
+                    <span class="chevron">›</span>
+                </a>
+                <button type="button" class="profile-menu-item btn-menu-reset" data-modal="modal-settings">
+                    <div class="menu-item-left"><span>⚙️</span> Settings</div>
+                    <span class="chevron">›</span>
+                </button>
+                <button type="button" class="profile-menu-item btn-menu-reset" data-modal="modal-support">
+                    <div class="menu-item-left"><span>❓</span> Help & Support</div>
+                    <span class="chevron">›</span>
+                </button>
+                <a href="login.html" class="profile-menu-item logout-item">
+                    <div class="menu-item-left"><span>🚪</span> Log Out</div>
+                    <span class="chevron">›</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav">
+            <a href="passenger-dashboard.html" class="bottom-nav-item">
+                <span class="nav-icon">🏠</span><span>Home</span>
+            </a>
+            <a href="passenger-bookings.html" class="bottom-nav-item">
+                <span class="nav-icon">🧳</span><span>Bookings</span>
+            </a>
+            <a href="passenger-profile.html" class="bottom-nav-item active">
+                <span class="nav-icon">👤</span><span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- MODAL 1: EDIT PASSENGER PROFILE INFO -->
+    <div class="app-modal-backdrop" id="modal-edit-profile">
+        <div class="app-modal-card">
+            <div class="modal-top">
+                <h3>Edit My Profile</h3>
+                <button type="button" class="close-modal-btn">✕</button>
+            </div>
+            <form id="editPassengerForm">
+                <label class="modal-label">Full Name</label>
+                <div class="input-group"><input type="text" id="inputPName" value="Jessa Dela Cruz" required></div>
+
+                <label class="modal-label">Mobile Number</label>
+                <div class="input-group"><input type="text" id="inputPPhone" value="0917-555-0192" required></div>
+
+                <label class="modal-label">Home Address</label>
+                <div class="input-group"><input type="text" id="inputPAddr" value="Barangay Marikit, Paluan" required></div>
+
+                <button type="button" class="button button-soft-green btn-full" id="modalChangePhotoBtn" style="margin-bottom: 10px;">
+                    📷 Change Profile Picture
+                </button>
+                <button type="submit" class="button button-dark-olive btn-full">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: PAYMENT METHODS -->
+    <div class="app-modal-backdrop" id="modal-payment">
+        <div class="app-modal-card">
+            <div class="modal-top">
+                <h3>Payment Methods</h3>
+                <button type="button" class="close-modal-btn">✕</button>
+            </div>
+            <div class="booking-card">
+                <div class="booking-card-top">
+                    <strong>💵 Cash (Default)</strong>
+                    <span class="badge-green">Active</span>
+                </div>
+                <small>Pay exact fare directly to your tricycle driver upon arrival.</small>
+            </div>
+            <div class="booking-card">
+                <div class="booking-card-top">
+                    <strong>📱 GCash E-Wallet</strong>
+                    <span class="time-label">Optional</span>
+                </div>
+                <small>0917-555-0192 • Available for drivers with GCash QR.</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: SETTINGS -->
+    <div class="app-modal-backdrop" id="modal-settings">
+        <div class="app-modal-card">
+            <div class="modal-top">
+                <h3>App Settings</h3>
+<button type="button" class="close-modal-btn">✕</button>
+            </div>
+            <div class="booking-card" style="display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                    <strong>Ride Alerts & Sound</strong>
+                    <small style="display: block; color: var(--muted);">Notify when driver arrives</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="booking-card" style="display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                    <strong>Share Live GPS</strong>
+                    <small style="display: block; color: var(--muted);">Help drivers find your exact pickup</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: HELP & SUPPORT -->
+    <div class="app-modal-backdrop" id="modal-support">
+        <div class="app-modal-card">
+            <div class="modal-top">
+                <h3>Help & Support</h3>
+                <button type="button" class="close-modal-btn">✕</button>
+            </div>
+            <div class="booking-card">
+                <p style="font-size: 14px; margin-bottom: 8px;">Need assistance with a ride or lost item in Barangay Marikit, Paluan?</p>
+                <strong>Barangay Marikit TODA Dispatch</strong>
+                <small style="display: block; color: var(--muted);">Hotline: 0918-888-2410 • Open 24/7</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: NOTIFICATIONS -->
+    <div class="app-modal-backdrop" id="modal-notifications">
+        <div class="app-modal-card">
+            <div class="modal-top">
+                <h3>Notifications</h3>
+                <button type="button" class="close-modal-btn">✕</button>
+            </div>
+            <div class="booking-card">
+                <strong>Welcome to Tricycle Connect!</strong>
+                <small style="display: block; color: var(--muted);">Your passenger account is active in Paluan, Occidental Mindoro.</small>
+            </div>
+        </div>
+    </div>
+
+    <script src="JS/script.js?v=11"></script>
+</body>
+</html>

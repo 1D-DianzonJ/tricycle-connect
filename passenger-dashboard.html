@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Home | Tricycle Connect</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="app-body">
+
+    <!-- SIDE NAVIGATION DRAWER -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="app-sidebar" id="appSidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <img src="IMAGE/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span>Tricycle <strong>Connect</strong></span>
+            </div>
+            <button type="button" class="close-sidebar-btn" id="closeSidebarBtn" aria-label="Close Menu">✕</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">J</div>
+            <div>
+                <strong>Jessa Dela Cruz</strong>
+                <small>Passenger Account</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="passenger-dashboard.html" class="sidebar-link active"><span>🏠</span> Home & Book Ride</a>
+            <a href="passenger-bookings.html" class="sidebar-link"><span>🧳</span> My Bookings</a>
+            <a href="passenger-profile.html" class="sidebar-link"><span>👤</span> Account Profile</a>
+            <a href="driver-dashboard.html" target="_blank" class="sidebar-link"><span>🛺</span> Open Driver Tab (Test)</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="button button-outline btn-full">Log Out</a>
+        </div>
+    </aside>
+
+    <!-- MAIN APP CONTAINER -->
+    <div class="app-shell">
+        <!-- MAP AREA & TOP FLOATING CONTROLS -->
+        <section class="map-canvas">
+            <div class="map-grid-pattern"></div>
+            <div class="map-road road-h1"></div>
+            <div class="map-road road-h2"></div>
+            <div class="map-road road-v1"></div>
+            <div class="map-road road-v2"></div>
+
+            <div class="map-top-bar">
+                <button type="button" class="circle-icon-btn" id="openSidebarBtn" aria-label="Open Side Menu">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+
+                <span class="map-location-badge">Barangay Marikit, Paluan</span>
+
+                <button type="button" class="circle-icon-btn" id="notifBtn" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                    </svg>
+                    <span class="notif-dot"></span>
+                </button>
+            </div>
+
+            <!-- Animated Radar & Pin -->
+            <div class="map-center-pin">
+                <div class="radar-ring" id="passengerRadarRing"></div>
+                <div class="pin-badge">
+                    <img src="IMAGE/logo.png" alt="Tricycle" onerror="this.style.display='none'">
+                    <span class="fallback-trike">🛺</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATE 1: BOOKING FORM ("WHERE TO?") -->
+        <section class="bottom-sheet" id="passengerBookingFormState">
+            <h2 class="sheet-title">Where to?</h2>
+
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="destinationSearch" placeholder="Enter destination in Paluan...">
+            </div>
+
+            <div class="route-box">
+                <div class="route-line-item">
+                    <span class="route-dot origin"></span>
+                    <input type="text" id="pickupInput" value="Barangay Marikit (My Location)">
+                </div>
+                <div class="route-divider"></div>
+                <div class="route-line-item">
+                    <span class="route-pin dest">📍</span>
+                    <input type="text" id="dropoffInput" placeholder="Drop-off Location">
+                </div>
+            </div>
+
+            <!-- Quick Preset Chips with Auto-Fare -->
+            <div class="preset-chips">
+                <button type="button" class="chip-btn" data-place="Sitio Centro, Brgy. Marikit" data-fare="25" data-eta="2 mins">🏠 Home (₱25)</button>
+                <button type="button" class="chip-btn" data-place="Paluan Municipal Hall" data-fare="40" data-eta="4 mins">💼 Munisipyo (₱40)</button>
+                <button type="button" class="chip-btn" data-place="Paluan Public Market" data-fare="50" data-eta="5 mins">🛒 Market (₱50)</button>
+                <button type="button" class="chip-btn" data-place="Paluan Port / Pier" data-fare="65" data-eta="7 mins">⚓ Pier (₱65)</button>
+            </div>
+
+            <!-- Vehicle & Payment Summary -->
+            <div class="ride-option-card">
+                <div class="ride-option-left">
+                    <div class="ride-thumb">🛺</div>
+                    <div>
+                        <strong>Tricycle / Tuk-Tuk</strong>
+                        <small id="fareEstimateText">Cash • 3 mins away</small>
+                    </div>
+                </div>
+                <span class="fare-tag" id="fareAmount">₱50.00</span>
+            </div>
+
+            <button type="button" class="button button-dark-olive btn-full" id="bookRideBtn">Book a Ride</button>
+            <div class="status-banner" id="passengerStatus" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- STATE 2: LOOKING FOR DRIVER (RADAR SEARCH) -->
+        <section class="bottom-sheet hidden-tab" id="passengerSearchingState">
+            <div class="searching-box">
+                <div class="spinner-circle"></div>
+                <h3>Finding nearby tricycle drivers...</h3>
+                <p id="searchingRouteLabel">Brgy. Marikit → Paluan Public Market</p>
+                <span class="fare-pill-large" id="searchingFareLabel">₱50.00 • Cash</span>
+
+                <div class="searching-actions">
+                    <button type="button" class="button button-decline btn-full" id="cancelRideBtn">Cancel Request</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATE 3: ACTIVE RIDE TRACKER (DRIVER FOUND) -->
+        <section class="bottom-sheet hidden-tab" id="passengerActiveRideState">
+            <!-- Live Status Stepper -->
+            <div class="ride-status-header">
+                <span class="live-status-pill" id="liveTripStageBadge">Driver is on the way</span>
+                <strong id="liveTripFare">₱50.00</strong>
+            </div>
+
+            <div class="progress-steps">
+                <div class="p-step active" id="step-accepted">1. Accepted</div>
+                <div class="p-step" id="step-arrived">2. Arrived</div>
+                <div class="p-step" id="step-ongoing">3. On Trip</div>
+                <div class="p-step" id="step-completed">4. Drop-off</div>
+            </div>
+
+            <!-- Assigned Driver Card -->
+            <div class="assigned-driver-card">
+                <div class="driver-avatar-circle">R</div>
+                <div class="driver-meta">
+                    <strong id="assignedDriverName">Robert Mendoza</strong>
+                    <small>TODA #108 • Green Tricycle</small>
+                    <span class="rating-tag">4.9 ★ (324 trips)</span>
+                </div>
+                <button type="button" class="circle-chat-btn" id="openPassengerChatBtn" title="Message Driver">💬</button>
+            </div>
+
+            <div class="mini-route-summary">
+                <div><span class="route-dot origin"></span> <span id="activePickupText">Brgy. Marikit</span></div>
+                <div><span class="route-pin dest">📍</span> <span id="activeDropoffText">Paluan Public Market</span></div>
+            </div>
+
+            <!-- In-App Quick Chat Drawer -->
+            <div class="chat-box hidden-tab" id="passengerChatBox">
+                <div class="chat-messages" id="passengerChatMessages"></div>
+                <div class="quick-replies">
+                    <button type="button" class="q-reply" data-msg="Nandito na po ako sa labas.">Nandito na po ako</button>
+                    <button type="button" class="q-reply" data-msg="Sige po, palabas na.">Palabas na po</button>
+                </div>
+                <div class="chat-input-row">
+                    <input type="text" id="passengerChatInput" placeholder="Message driver...">
+                    <button type="button" class="button button-green" id="sendPassengerChatBtn">Send</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATE 4: TRIP COMPLETED & RATE DRIVER -->
+        <section class="bottom-sheet hidden-tab" id="passengerRatingState">
+            <div class="searching-box">
+                <div class="success-check">✔</div>
+                <h3>You've Arrived!</h3>
+                <p>Please pay <strong id="finalPayAmount">₱50.00</strong> in cash to your driver.</p>
+
+                <div class="star-rating-row" id="starRatingRow">
+                    <button type="button" class="star-btn active" data-star="1">★</button>
+                    <button type="button" class="star-btn active" data-star="2">★</button>
+                    <button type="button" class="star-btn active" data-star="3">★</button>
+                    <button type="button" class="star-btn active" data-star="4">★</button>
+                    <button type="button" class="star-btn active" data-star="5">★</button>
+                </div>
+
+                <button type="button" class="button button-dark-olive btn-full" id="finishRatingBtn">Submit Rating & Done</button>
+            </div>
+        </section>
+
+        <nav class="bottom-nav">
+            <a href="passenger-dashboard.html" class="bottom-nav-item active">
+                <span class="nav-icon">🏠</span><span>Home</span>
+            </a>
+            <a href="passenger-bookings.html" class="bottom-nav-item">
+                <span class="nav-icon">🧳</span><span>Bookings</span>
+            </a>
+            <a href="passenger-profile.html" class="bottom-nav-item">
+                <span class="nav-icon">👤</span><span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="JS/script.js?v=11"></script>
+</body>
+</html>

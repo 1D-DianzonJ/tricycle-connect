@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Home | Tricycle Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="app-body">
+
+    <!-- SIDE NAVIGATION DRAWER -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="app-sidebar" id="appSidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <img src="IMAGE/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span>Tricycle <strong>Connect</strong></span>
+            </div>
+            <button type="button" class="close-sidebar-btn" id="closeSidebarBtn" aria-label="Close Menu">✕</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">R</div>
+            <div>
+                <strong>Robert Mendoza</strong>
+                <small>Driver • Tricycle #108</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="driver-dashboard.html" class="sidebar-link active"><span>🏠</span> Driver Home</a>
+            <a href="driver-bookings.html" class="sidebar-link"><span>🧳</span> Ride Bookings</a>
+            <a href="driver-profile.html" class="sidebar-link"><span>👤</span> Driver Profile</a>
+            <a href="passenger-dashboard.html" target="_blank" class="sidebar-link"><span>🙋</span> Open Passenger Tab (Test)</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="button button-outline btn-full">Log Out</a>
+        </div>
+    </aside>
+
+    <!-- MAIN APP CONTAINER -->
+    <div class="app-shell">
+        <!-- MAP AREA & TOP CONTROLS -->
+        <section class="map-canvas">
+            <div class="map-grid-pattern"></div>
+            <div class="map-road road-h1"></div>
+            <div class="map-road road-h2"></div>
+            <div class="map-road road-v1"></div>
+            <div class="map-road road-v2"></div>
+
+            <div class="map-top-bar">
+                <button type="button" class="circle-icon-btn" id="openSidebarBtn" aria-label="Open Side Menu">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+
+                <span class="map-location-badge">TODA Terminal • Marikit</span>
+
+                <button type="button" class="circle-icon-btn" id="notifBtn" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                    </svg>
+                    <span class="notif-dot"></span>
+                </button>
+            </div>
+
+            <!-- Online / Offline Switch -->
+            <div class="driver-status-pill">
+                <div>
+                    <strong id="driverStatusTitle">Online</strong>
+                    <small id="driverStatusSub">Available for rides</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="driverOnlineToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <!-- DRIVER HOME BOTTOM SHEET -->
+        <section class="bottom-sheet">
+            <!-- Today's Earnings Card -->
+            <div class="earnings-card">
+                <div>
+                    <small class="muted-label">Today's Earnings</small>
+                    <div class="earnings-amount" id="earningsAmount">₱850.00</div>
+                </div>
+                <div class="earnings-meta">
+                    <span class="trips-pill" id="tripsCount">🛺 8 Trips</span>
+                    <small class="online-time">Online: 4h 12m</small>
+                </div>
+            </div>
+
+            <!-- IDLE STATE: WAITING FOR PASSENGER BOOKINGS -->
+            <div class="waiting-card" id="driverWaitingState">
+                <div class="pulse-dot-green"></div>
+                <strong>Listening for ride requests...</strong>
+                <button type="button" class="button button-soft-green" id="simulateRequestBtn" style="margin-top: 10px;">
+                     Ride Request
+                </button>
+            </div>
+
+            <!-- INCOMING REQUEST POPUP CARD (GRAB-STYLE) -->
+            <div class="request-card hidden-tab" id="incomingRequestCard">
+                <div class="request-header-flex">
+                    <span class="request-badge">🔔 New Ride Request!</span>
+                    <span class="countdown-pill" id="requestTimer">15s</span>
+                </div>
+
+                <div class="passenger-row">
+                    <strong id="reqPassengerName">Jessa Dela Cruz</strong>
+                    <span class="rating-tag">4.8 ★</span>
+                </div>
+
+                <div class="mini-route-summary" style="margin: 10px 0;">
+                    <div><span class="route-dot origin"></span> <span id="reqPickupText">Barangay Marikit</span></div>
+                    <div><span class="route-pin dest">📍</span> <span id="reqDropoffText">Paluan Public Market</span></div>
+                </div>
+
+                <div class="request-fare" id="reqFareText">₱50.00 <small style="font-size:13px; color:var(--muted); font-weight:600;">(Cash)</small></div>
+
+                <div class="request-actions">
+                    <button type="button" class="button button-decline" id="declineRequestBtn">Decline</button>
+                    <button type="button" class="button button-dark-olive" id="acceptRequestBtn">Accept Ride</button>
+                </div>
+            </div>
+
+            <!-- ACTIVE TRIP MANAGEMENT (STEP-BY-STEP DRIVER CONTROLS) -->
+            <div class="request-card active-trip-card hidden-tab" id="driverActiveTripCard">
+                <div class="request-header-flex">
+                    <span class="badge-green" id="driverTripStageLabel">Heading to Pickup</span>
+                    <button type="button" class="circle-chat-btn" id="openDriverChatBtn" title="Message Passenger">💬</button>
+                </div>
+
+                <div class="passenger-row" style="margin-top: 8px;">
+                    <strong id="activeTripPassenger">Jessa Dela Cruz</strong>
+                    <strong id="activeTripFare" style="color: var(--olive-green);">₱50.00</strong>
+                </div>
+
+                <div class="mini-route-summary" style="margin: 10px 0;">
+                    <div><span class="route-dot origin"></span> <span id="driverPickupVal">Barangay Marikit</span></div>
+                    <div><span class="route-pin dest">📍</span> <span id="driverDropoffVal">Paluan Public Market</span></div>
+                </div>
+
+                <!-- Dynamic Step Button (Arrived -> Start Trip -> Complete Trip) -->
+                <button type="button" class="button button-dark-olive btn-full" id="driverNextStageBtn">
+                    I've Arrived at Pickup
+                </button>
+
+                <!-- Driver In-App Chat Drawer -->
+                <div class="chat-box hidden-tab" id="driverChatBox" style="margin-top: 12px;">
+                    <div class="chat-messages" id="driverChatMessages"></div>
+                    <div class="quick-replies">
+                        <button type="button" class="q-reply-driver" data-msg="Papunta na po ako sa pickup.">Papunta na po</button>
+                        <button type="button" class="q-reply-driver" data-msg="Nandito na po ako sa tapat.">Nandito na po ako</button>
+                    </div>
+                    <div class="chat-input-row">
+                        <input type="text" id="driverChatInput" placeholder="Message passenger...">
+                        <button type="button" class="button button-green" id="sendDriverChatBtn">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-banner" id="driverActionStatus" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- BOTTOM NAVIGATION BAR -->
+        <nav class="bottom-nav">
+            <a href="driver-dashboard.html" class="bottom-nav-item active">
+                <span class="nav-icon">🏠</span><span>Home</span>
+            </a>
+            <a href="driver-bookings.html" class="bottom-nav-item">
+                <span class="nav-icon">🧳</span><span>Bookings</span>
+            </a>
+            <a href="driver-profile.html" class="bottom-nav-item">
+                <span class="nav-icon">👤</span><span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="JS/script.js?v=11"></script>
+</body>
+</html>

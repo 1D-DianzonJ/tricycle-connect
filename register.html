@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Tricycle Connect</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <section class="portal-section" style="min-height: 100vh; display: flex; align-items: center;">
+        <div class="portal-container" style="width: 100%;">
+            <div class="auth-card">
+                <div class="auth-brand-header">
+                    <a href="index.html">
+                        <img src="IMAGE/logo.png" alt="Tricycle Connect" onerror="this.style.display='none'">
+                        <h3>Tricycle <span>Connect</span></h3>
+                    </a>
+                </div>
+
+                <!-- Role Selector Dropdown -->
+                <div class="role-selector-wrapper">
+                    <button type="button" class="role-dropdown-btn" id="roleDropdownBtn">
+                        <span id="selectedRoleText">- Select type of user to register</span>
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+
+                    <div class="role-options-card" id="roleOptionsCard">
+                        <div class="role-option-header">- Select type of user to register</div>
+                        <label class="role-option">
+                            <span>Driver</span>
+                            <input type="radio" name="userRole" value="Driver">
+                            <span class="custom-radio"></span>
+                        </label>
+                        <label class="role-option">
+                            <span>Passenger</span>
+                            <input type="radio" name="userRole" value="Passenger">
+                            <span class="custom-radio"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <form class="login-form" id="registerForm" action="register.php" method="POST">
+                    <p class="form-subtitle">Create your Tricycle Connect account.</p>
+                    <input type="hidden" name="role" id="hiddenRole" value="">
+
+                    <div class="input-group">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <input type="text" name="fullname" id="regFullName" placeholder="Full Name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <input type="text" name="identifier" id="regIdentifier" placeholder="Mobile Number or Email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <input type="password" name="password" id="regPassword" placeholder="Create Password" required>
+                    </div>
+
+                    <button type="submit" class="button button-dark-olive btn-full">Sign Up</button>
+
+                    <p class="signup-prompt">
+                        Already have an account? <a href="login.html">Log In</a>
+                    </p>
+                    <p class="signup-prompt
+                    
+                    " style="margin-top: 10px;">
+                        <a href="index.html" style="font-size: 13px; color: #5a6d63;">← Back to Home</a>
+                    </p>
+
+                    <div class="status-banner" id="authStatusBanner" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script src="JS/auth.js"></script>
+</body>
+</html>
